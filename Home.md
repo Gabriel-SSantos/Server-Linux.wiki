@@ -12,7 +12,7 @@ terminal: # apt install proftpd
 No fim, a instalação termina dessa forma 
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/bb63a9fa-fe18-42bc-b3f0-db40d0407805)
 
-Após isso devemos abrir o arquivo de configuração e fazer algumas edições 
+Devemos fazer configurações para a segurança do servidor, configurando o acesso dos usuários para isso devemos abrir o arquivo de configuração e fazer algumas edições 
 
 comando: # nano /etc/proftpd/proftpd.conf
 
