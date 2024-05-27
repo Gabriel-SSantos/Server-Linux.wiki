@@ -12,10 +12,73 @@ terminal: # apt install proftpd
 No fim, a instalação termina dessa forma 
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/bb63a9fa-fe18-42bc-b3f0-db40d0407805)
 
-Devemos fazer configurações para a segurança do servidor, configurando o acesso dos usuários para isso devemos abrir o arquivo de configuração e fazer algumas edições 
+O FTP utiliza o sistema cliente e servidor, baseado no acesso de usuário, por conta disse ele configura grupos de acesso, isso que é mostrado no final da instalação.
+
+Devemos fazer configurações para a segurança do servidor, configurando o acesso dos usuários, para isso devemos abrir o arquivo de configuração e fazer algumas edições 
 
 comando: # nano /etc/proftpd/proftpd.conf
 
-Editamos as linhas server name, para o seu nome 
+Abrindo esse arquivo 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/d2b16576-7e5b-4c84-86c7-5280c64d7763)
+
+Editamos as linhas server name, para o seu nome, ou um nome representativo 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/813c5103-d614-4dc7-89f0-d2a15e07a195)
+
+A próxima linha que procuraremos será default root, estará comentada e teremos que descomentar 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/44cdb50b-7575-4c01-b22e-409df03b1ab5)
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/4a2e3f34-b267-4e03-924a-1ddaeebe24e5)
+
+Isso faz com que o acesso remoto vá direto para o diretório home do usuário, sem que corra o risco dele cair no diretório principal
+
+A próxima linha é MaxInstances e editaremos seu valor para 5
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/23b2746d-fe75-4537-988d-9bded8ef930b)
+
+Essa configura define quantos acessos simultâneos são permitidos, deixaremos somente 5. 
+
+Vamos configurar a limitação de banda, para isso precisaremos adicionar uma nova linha TransferRate RETR 8:10, ela vai limitar a taxa de download para 8 KB/s 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/03c5b9b8-22cb-47d3-8b76-2d69f87c734d)
+
+Podemos adicionar no final do arquivo 
+
+Mais configurações
+
+ShowSymlinks, deixar em off, assim não mostrará links de sistema
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/6398a808-e4cc-4503-b2f8-8ff7568e1568)
+
+RequireValidShell, deixar em off, não permitir acesso ao servidor pelo terminal, a linha estará comentada e deverá somente ser descomentada 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/492e33b1-c4f3-45c3-8c8f-75fed458ea2f)
+
+Vamos bloquear o acesso root ao servidor, por isso deveremos escrever uma linha: RootLogin off
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/5d553e95-f050-482a-8d7b-757ba6f88b5b)
+
+Por fim, ativaremos modo de acesso anônimo, para isso descomentamos a tags: 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/5f3d50bd-4cbc-40e9-9673-96ecf3e240d5)
+
+Dessa forma 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/a9e9bede-14cb-4f18-adf1-9a9ecff8b4b1)
+
+Podemos salvar e fechar o arquivo.
+Com o arquivo fechado, reiniciamos o serviço 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/3e89595e-30b6-4ac7-8214-96147d435918)
+
+Podemos checar o status 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/f579fa2e-1d0d-4cd8-ae43-09e9a7bf19e7)
+
+tudo funciona corretamente. 
+
+
 
 Fazemos essas edições para evitar que no acesso remoto seja acessado o diretório principal apenas a pasta especifica do usuário
+
