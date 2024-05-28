@@ -85,3 +85,26 @@ execute: # sudo adduser "nome do seu usuário"
 
 Fazemos essas edições para evitar que no acesso remoto seja acessado o diretório principal apenas a pasta especifica do usuário
 
+### DNS 
+
+#### Introdução
+O servidor DNS é um servidor de nomes, ele traduz endereços ip em nomes, permitindo a localização dos hosts em um determinado domínio.
+
+#### Servidor Bind9 
+BIND (Berkeley Internet Name Domain) é uma implementação dos protocolos DNS que fornece abertamente componentes do Domain Name System. 
+
+#### Instalação 
+#sudo apt-get install bind9 bind9-utils 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/da804b14-f5f6-4e07-8072-1a1164746cbe)
+
+terminando dessa forma 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/6ff71977-aef7-420e-9085-de07aa5e7f7d)
+
+
+
+Deveremos configurar alguns arquivos
+
+o primeiro deles é o named.conf.local
+#sudo nano /etc/bind/
