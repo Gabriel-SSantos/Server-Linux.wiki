@@ -149,6 +149,7 @@ o primeiro deles é o named.conf.local
 Vamos configurar, #sudo nano /etc/bind/named.conf.local
 
 O arquivo estará desse modo 
+
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/ade5fdb7-bbaa-4e5a-80f5-971feb38a18e)
 
 Teremos que inserir as zonas manualmente, siga os passos exatamente conforme o modelo 
@@ -159,13 +160,19 @@ Aqui criamos as zonas pelas quais o servidor será acessado, a primeira é do se
 Elas seguem o modelo:
 
 zone "seunome.com" {
+
 type <o tipo de servidor>;
+
 file "/etc/bind/<arquivo de configuração>";
+
 };
 
 zone "<endereço de rede reverso>.in-addr.arpa" {
+
 type <o tipo de servidor>;
+
 file "/etc/bind/<endereço de rede reverso>.in-addr.arpa";
+
 };
 
 Salvamos e fechamos. 
