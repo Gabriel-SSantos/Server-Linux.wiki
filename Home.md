@@ -78,6 +78,9 @@ Podemos checar o status
 
 tudo funciona corretamente. 
 
+Agora criaremos um usuário para acessar nosso sistema. 
+
+execute: # sudo adduser "nome do seu usuário"  
 
 
 Fazemos essas edições para evitar que no acesso remoto seja acessado o diretório principal apenas a pasta especifica do usuário
