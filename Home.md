@@ -80,10 +80,50 @@ tudo funciona corretamente.
 
 Agora criaremos um usuário para acessar nosso sistema. 
 
-execute: # sudo adduser "nome do seu usuário"  
+execute: # sudo adduser "nome do seu usuário"
+Defina uma senha 
+Defina um nome
+Confirme
 
+Dessa forma 
 
-Fazemos essas edições para evitar que no acesso remoto seja acessado o diretório principal apenas a pasta especifica do usuário
+#sudo addruser usuarioftp1
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/c40319dd-ee1a-4cae-bf01-fb6e355f6b0c)
+
+Após criado, precisamos adiciona-lo no grupo que usa o FTP. 
+Começaremos primeiro criando uma pasta separada para o usuário, digitamos o comando (como root): #cd /home/"nome do usuário"/
+criaremos um diretório e terá o nome ftp: #mkdir ftp 
+Desta forma 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/5f617792-b75e-4c0e-a4b3-7be529f3152f)
+
+Agora precisaremos editar o arquivo passwd (Arquivo importante para o SO, cuidado ao mexer)
+#nano /etc/passwd
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/644e5b9a-3aec-4ac6-bfa7-a8bbfd84e2b7)
+Aqui temos todos os usuários do sistema, nosso usuário está na última linha, com a terminação bash permite que ele faça login no sistema, nos iremos alterar para ele usar o serviço e entrar numa pasta específica, restringindo o acesso a todo o sistema.
+
+Compare as linhas
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/573a8877-ac74-444b-87e4-dc7a2d0d254b)
+Salve e feche o arquivo 
+
+Vamos configurar alguma permissões
+comando: #chown usuarioftp1:usuarioftp1 fpt
+
+aqui alteramos as permissões de usuário e grupo e indicamos a pasta que terão direito 
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/e230b0b3-a793-4a0e-aea3-879b731c71e5)
+Dessa forma, podemos verificar as permissões da pasta com o comando ls -l
+
+Por fim, terminamos as restrições com: #chmod 770 ftp
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/70d3c9e3-81e3-4be2-b5ae-9e4cfc77e0fb)
+Permitiremos que somente o usuarioftp1 e seu grupo leiam e escrevam na pasta 
+
+Agora daremos um restart e checaremos o status 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/68e43885-5b81-4e97-af14-08013b99fbf1)
+
+Tudo funciona corretamente. 
+Está pronto o FTP
 
 ### DNS 
 
