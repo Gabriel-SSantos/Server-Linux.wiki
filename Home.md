@@ -161,7 +161,7 @@ Elas seguem o modelo:
 
 zone "seunome.com" {
 
-type <o tipo de servidor>;
+type (o tipo de servidor);
 
 file "/etc/bind/<arquivo de configuração>";
 
@@ -169,7 +169,7 @@ file "/etc/bind/<arquivo de configuração>";
 
 zone "<endereço de rede reverso>.in-addr.arpa" {
 
-type <o tipo de servidor>;
+type (o tipo de servidor);
 
 file "/etc/bind/<endereço de rede reverso>.in-addr.arpa";
 
