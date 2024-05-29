@@ -177,7 +177,100 @@ file "/etc/bind/<endereço de rede reverso>.in-addr.arpa";
 
 Salvamos e fechamos. 
 
+O próximo arquivo é o named.conf.options, localizado em /etc/bind/
+comando: # sudo nano /etc/bind/named.conf.options   
 
+Iremos alterar aqui 
 
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/edaa861f-e582-40ac-bab9-f0c603678e06)
 
+Adicionaremos um DNS real, dessa forma: 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/315cd8ce-d2c2-4dde-b920-9a67035488de)
+
+Caso nosso servidor tipo master recebe um endereço diferente do que ele conhece, ele virá checar esse DNS para então redirecionar ao site. 
+
+Salvamos e saímos.
+
+O próximo arquivo será criado por nós.
+Vamos fazer uma cópia do arquivo db.local que está na pasta bind. Para facilitar, vamos dar um dc /etc/bind/ 
+
+Agora dentro da pasta podemos executar o comando conforme o modelo: 
+#sudo cp db.local db.[seunome]
  
+Dessa forma
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/321d6078-1af0-41ef-af1d-2bc664db16d5)
+
+Abriremos esse arquivo db.[seunome]
+
+Faremos algumas alterações aqui
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/36dceead-0012-41fb-a831-2fbe76f22945)
+
+Dessa forma 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/d27272c6-d0a5-4ee2-a40b-b5d008bd727c)
+
+Trocamos localhost pelo nome usado nas zonas,
+Trocamos ip padrão pelo ip da máquina. 
+
+Podemos salvar e fechar. 
+
+O próximo arquivo é o reverso deste 
+
+faremos também uma cópia do arquivo db.0
+#sudo cp do.0 db.2.168.192.in-addr.arpa  
+  
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/ff10d7ea-4a9e-46ad-b327-a521c8d6d04a)
+
+agora: #sudo nano db.2.168.192.in-addr.arpa 
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/5af89e4c-e751-43fc-befa-d08bbbdf5890)
+
+Dexamos dessa forma 
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/64f2582f-a3ad-43a7-8c71-2f50cb8d2bff)
+
+Semelhante ao arquivo anterior. 
+
+Um detalhe 
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/8db9e52a-1f22-4f3a-9326-0d8513005411) aqui colocamos o último octeto do endereço ip da máquina, que no meu caso é 161
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/1b63a873-239b-4644-b17c-c8cb116be465)
+
+Salvamos e fechamos 
+
+Vamos dar um restart no serviço e verificar o status 
+#sudo /etc/init.d/named restart
+#sudo /etc/init.d/named status 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/9b74376c-d065-41d5-904f-084fe57ce937)
+Deve aparecer dessa forma, não apresenta nenhuma mensagem de erro.
+
+Se tudo estiver ok, prossiga, caso contrário, verifique os arquivo e refaça. 
+
+Deveremos agora configurar os arquivos resolv.conf e hosts, vamos dar voltar para a pasta etc
+#cd..
+#sudo nano resolv.conf
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/1be72637-15f5-4525-82c0-2f6d9d46c796)
+
+Vamos indicar nossa máquina como o endereço de DNS
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/8589f070-5d01-4b10-8e4b-4425182e5c4e)
+
+Salvamos e fechamos, próximo 
+#sudo nano hosts
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/0650177b-a5a6-4b28-b54a-4f211990a308)
+
+Adicionaremos mais uma linha, observe a terceira linha 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/724d8f5f-cb65-4370-9af7-647cde56a5cd)
+Damos o endereço da nossa máquina e nosso domínio 
+
+Salvamos e fechamos. 
+
+Damos o restart e vemos o status novamente.
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/bd387d37-75ad-4744-ab6c-e56afa745650)
+
+Tudo funciona corretamente.  
+
+
+
+
