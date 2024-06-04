@@ -271,6 +271,16 @@ Damos o restart e vemos o status novamente.
 
 Tudo funciona corretamente.  
 
+### DHCP 
+#### Introdução 
 
+#### Instalação
+
+Começamos configurando um IP fixo na máquina do servidor
+ 
+No Virtual Box podemos adicionar uma segunda placa de rede e configurar esta para esse serviço 
+
+Vamos em rede
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/86c9413e-bae1-4b35-81ca-600d425ac7ef)
 
 
