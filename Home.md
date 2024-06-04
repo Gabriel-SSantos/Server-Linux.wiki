@@ -274,6 +274,8 @@ Tudo funciona corretamente.
 ### DHCP 
 #### Introdução 
 
+
+
 #### Instalação
 
 Começamos configurando um IP fixo na máquina do servidor
@@ -283,4 +285,10 @@ No Virtual Box podemos adicionar uma segunda placa de rede e configurar esta par
 Vamos em rede
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/86c9413e-bae1-4b35-81ca-600d425ac7ef)
 
+Comando: #sudo apt-get install isc-dhcp-server 
+
+Alteraremos o arquivo isc-dhcp-server, na pasta /etc/default/isc-dhcp-server
+Comando: #sudo nano /etc/default/isc-dhcp-server 
+
+Depois editaremos o arquivo dhcpd.conf 
 
