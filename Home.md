@@ -292,3 +292,15 @@ Comando: #sudo nano /etc/default/isc-dhcp-server
 
 Depois editaremos o arquivo dhcpd.conf 
 
+
+### Squid 
+#### Introdução 
+É um servidor proxy 
+
+#### Instalação 
+comando: #sudo apt squid 
+
+####Configurando 
+Buscar o arquivo squid.conf 
+comando: #sudo nano /etc/squid/squid.conf
+
