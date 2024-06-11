@@ -274,7 +274,7 @@ Tudo funciona corretamente.
 ### DHCP 
 #### Introdução 
 
-
+O DHCP trabalha distribuindo ip's para os dispositivos conectados na rede.  
 
 #### Instalação
 
@@ -282,8 +282,39 @@ Começamos configurando um IP fixo na máquina do servidor
  
 No Virtual Box podemos adicionar uma segunda placa de rede e configurar esta para esse serviço 
 
+Desligamos nossa máquina virtual e mexemos nas configurações
 Vamos em rede
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/86c9413e-bae1-4b35-81ca-600d425ac7ef)
+
+Habilitaremos uma nova placa de rede e colocaremos ela em modo NAT
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/c3b1e654-3c0f-49bd-b8d6-d26a2647c610)
+
+Podemos religar a máquina.
+
+A placa de rede não estará ativa ainda, precisaremos buscar o nome e liga-la. Para buscar, vamos usar o comando lshw que vai listar o hardware e depois vamos mandar a saída para um arquivo de texto. 
+usamos o comando: #lshw > saida.txt
+Depois abrimos esse arquivo com o nano. 
+comando: #nano saida.txt
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/2f428962-afc3-484d-b613-e0eee21b68cf)
+
+Dentro arquivo faremos uma busca por ethernet e buscaremos até encontrar a placa disabled 
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/b21a86c5-b521-4459-922a-e31f5df36f09)
+
+Ela tem o logical nome enp0s8
+
+Vamos voltar ao terminal e dar um up 
+comando: #sudo ifconfig enp0s8 up
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/9695bc89-b120-4cdc-b3e4-7e1e503aeca6)
+Podemos ver que a placa está ativa agora.
+
+Isso é importante pois o servidor precisa de uma placa para receber internet e outra, de ip fixo, para distribuir DHCP. 
+
+Vamos atribuir um ip para a placa. 
+comando: #sudo ifconfig enp0s8 10.0.0.2 netmask 255.255.255.0
+Nesse comando escolhemos a placa, atribuímos o ip, geralmente terminado em 2, e a máscara. 
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/ace6277b-8234-4469-8278-165ce30da22f)
+
 
 Comando: #sudo apt-get install isc-dhcp-server 
 
