@@ -343,11 +343,47 @@ Deveremos descomentar a linha DHCPD_CONF=/etc/dhcp/dhcpd.conf, e indicar qual a 
 Dessa forma 
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/0855fa1f-3e4c-4e68-bcaa-a801a009a50c)
 
-
 Depois editaremos o arquivo dhcpd.conf 
 comando: #sudo nano /etc/dhcp/dhcp.conf 
 
+Devemos editar a linha option domain-name, colocamos nosso nome, em option domain-name-servers colocamos o dns server, default-lease-time e max-lease-time marcam o tempo que leva até trocar os ip's da rede, devemos deixar a linha ddns-update-style none e descomentar a authoritative, ficando dessa forma
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/4b6e575c-c44b-4567-889d-1fdc8e3f7daa)
+
+Faremos mais configurações, devemos descer até essa parte e descomentar 
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/4e900dcc-e689-4d5b-b01a-a419540db42a)
+
+Devemos configurar essas linhas
+subnet - endereço de rede, netmask - máscara de rede
+range - faixa de ip's gerado
+option domain-name-servers - servidores de dns
+option domain-name - nome de domínio do servidor
+routers - qual será o roteador, nesse caso, nosso próprio servidor
+broadcast - para fazer a comunicação entre as máquinas da rede, geralmente escolhido o ip 255
+default-lease-time e max-lease-time - configuram o tempo de duração dos ip's
+
+Salvamos e restartamos o serviço 
+comando: #sudo /etc/init.d/isc-dhcp-server restart
+
+E depois daremos veremos o status 
+comando: #sudo /etc/init.d/isc-dhcp-server status
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/3bbaab37-9a8c-4721-b8af-ed3044dfc19f)
+
+Tudo parece bem.
+
+Podemos testar o serviço vendo o log do sistema, vamos fazer uma busca filtrada 
+comando: #tail -f -n 10 /var/log/syslog | grep dhcp
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/714d974f-6e39-4397-9c55-81a82569c835)
+
+Vemos que o serviço está ativo.
+
+### Samba
+FALTA
+
 ### Squid 
+FALTA
 #### Introdução 
 É um servidor proxy 
 
