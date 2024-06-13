@@ -275,8 +275,9 @@ Tudo funciona corretamente.
 #### Introdução 
 
 O DHCP trabalha distribuindo ip's para os dispositivos conectados na rede.  
+Usaremos o serviço dhcpd-server (dynamic host control protocol daemon)
 
-#### Instalação
+#### Preparação
 
 Começamos configurando um IP fixo na máquina do servidor
  
@@ -315,14 +316,36 @@ comando: #sudo ifconfig enp0s8 10.0.0.2 netmask 255.255.255.0
 Nesse comando escolhemos a placa, atribuímos o ip, geralmente terminado em 2, e a máscara. 
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/ace6277b-8234-4469-8278-165ce30da22f)
 
+editaremos também o arquivo do netplan 
+comando: #sudo nano /etc/netplan/50-cloud-init.yaml
+temos que informar a placa, o serviço dhcp e o endereço 
+
+Deixaremos dessa forma 
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/59faef3a-6a43-41ac-8451-1e71a9eaef1c)
+
+Por fim salvamos e damos apply no netplan
+comando: #sudo netplan apply
+
+Com o ip fixo, agora podemos configurar o serviço DHCP 
+
+#### Instalação
 
 Comando: #sudo apt-get install isc-dhcp-server 
 
 Alteraremos o arquivo isc-dhcp-server, na pasta /etc/default/isc-dhcp-server
 Comando: #sudo nano /etc/default/isc-dhcp-server 
 
-Depois editaremos o arquivo dhcpd.conf 
+O arquivo estará dessa forma
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/1e831093-7b15-4824-b897-e118b2537282)
 
+Deveremos descomentar a linha DHCPD_CONF=/etc/dhcp/dhcpd.conf, e indicar qual a interface de rede que distribuirá o DHCP 
+
+Dessa forma 
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/0855fa1f-3e4c-4e68-bcaa-a801a009a50c)
+
+
+Depois editaremos o arquivo dhcpd.conf 
+comando: #sudo nano /etc/dhcp/dhcp.conf 
 
 ### Squid 
 #### Introdução 
