@@ -380,7 +380,102 @@ comando: #tail -f -n 10 /var/log/syslog | grep dhcp
 Vemos que o serviço está ativo.
 
 ### Samba
-FALTA
+#### Introdução
+ O Samba é um serviço de compartilhamento de arquivos, seu nome foi criado a partir de SMB, criado no início dos anos 90 por Andrew Tridgell. 
+ Trabalha com os protocolos SMB (Server Message Block), NFS (Network File System) e NetBIOS (Network Basic Input/Output System).
+ Com ele é possível compartilhar arquivos, impressoras e controlar o acesso a recursos de rede com igual ou maior eficiência que servidores baseados em sistemas operacionais da Microsoft no Linux.
+
+#### Instalação 
+Comando: #sudo apt-get install samba samba-common
+
+#### Configuração
+Vamos editar o arquivo smb.conf, localizado em /etc/samba/smb.conf
+Mas antes de mexer neste arquivo, faremos uma cópia de segurança
+Comando: #nano /etc/samba/smb.conf.backup
+
+Com a cópia feita agora podemos editar o arquivo
+Comando: #nano /etc/samba/smb.conf 
+
+Neste arquivo deveremos configurar as tags global, public. homes, printers e uma tag especial que nomearemos de usuarios. 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/a8bcd1b4-9c21-46e6-a92f-0357d25e2afd)
+
+Aqui na tag global, editaremos workgroup e server string para 
+workgroup = ifma_gabriel  
+server string = %h Servidor de redes II
+
+Dessa forma 
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/aae64e31-0bca-47b7-9716-e3ef2080b40f)
+
+Agora adicionaremos as linhas: 
+netbios name = ifma_gabriel
+security = user
+
+Dessa forma 
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/ec8d06f0-0f4e-4396-bfe9-d0a29e408d07)
+
+Descemos até encontrar essa parte do arquivo
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/265a323a-f31a-411c-9861-01b7c9cebd5f)
+
+E apagamos tudo daí para baixo 
+
+Dessa forma 
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/c828d9e8-d49e-4719-9d0a-8e0f048c24f9)
+
+Agora irei adicionar as tags dessa forma:
+
+[printers]
+comment = Compartilhando as Impressoras
+browseable = no
+path = /var/tmp
+printable = yes
+guest ok = yes
+read only = yes
+create mask = 0700
+
+[homes]
+Comment = Diretorio dos usuarios. 
+path = /home/%U  (caminho da pasta do usuário)
+valid users = %U (o %U é uma variável, indica o usuário) 
+hosts allow = 192.168.2.161 (adiciono meu ip)
+read only = Yes (apenas leitura)
+create mask = 0700 (autoriza somente a leitura)
+directory mask = 0700
+browseable = No (diretório não visível, o acesso é somente do usuário)
+
+[public] (pasta )
+path = /home/samba/ (caminho das pastas compartilhadas)
+guest ok = yes 
+browseable = yes (visto pelo navegador)
+writeable = yes (usuário pode realizar escrita)
+printable = no (impede a visualização via terminal)
+create mask = 0777 (libera as permissões da pasta, leitura, escrita, execução)
+force create mode = 0777 (repete a mask)
+
+[usuarios] (pasta exclusiva)
+Comment = Diretorio dos alunos
+path = /var/samba/usuarios
+valid users = usuario1, usuario2
+create mask = 0777
+force create mode = 0777
+guest ok = yes
+
+Ficando dessa forma 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/4cd3d5ed-66e1-4784-88af-33d1d970aebd)
+
+
+Devemos criar os diretórios /home/samba/ e /var/samba/usuarios 
+comando: #sudo mkdir /home/samba/
+comando: #sudo mkdir /var/samba/
+comando #sudo mkdir /var/samba/usuarios
+
+Agora vamos restartar e ver o status 
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/57027d32-8be3-48b4-b0cb-461f275b4f63)
+
+Não apresenta nenhum erro. 
+O serviço já funciona. 
 
 ### Squid 
 FALTA
