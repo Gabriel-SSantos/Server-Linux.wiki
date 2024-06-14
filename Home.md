@@ -478,14 +478,156 @@ Não apresenta nenhum erro.
 O serviço já funciona. 
 
 ### Squid 
-FALTA
 #### Introdução 
-É um servidor proxy 
+É um servidor proxy web 
 
 #### Instalação 
-comando: #sudo apt squid 
+comando: #sudo apt install squid 
 
 ####Configurando 
 Buscar o arquivo squid.conf 
+
+O arquivo se localiza em /etc/squid/ mas antes de edita-lo vamos fazer uma cópia, 
+Comando: #sudo cp /etc/squid/squid.conf /etc/squid/squid.conf.backup
+
+Agora podemos abrir o arquivo
 comando: #sudo nano /etc/squid/squid.conf
+
+Devemos limpar todo esse arquivo 
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/047570af-b2ec-4e5c-ac9d-69fe226345c0)
+
+Vamos voltar ao terminal, para facilitar o processo, vamos entrar dentro da pasta.
+Comando: #cd /etc/squid/
+
+E vamos entrar no modo root 
+Comando: #sudo su
+
+Agora lá dentro e sendo root vamos sobrescrever o arquivo
+Comando: #echo limpo > squid.conf
+
+Vamos abrir 
+Comando: #nano squid.conf
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/d81782d0-02dc-4599-84bc-f254bb22b8a6)
+
+Arquivo limpo, vamos inserir as configurações. 
+
+http_port 3128  (vamos liberar a porta sem especificar o modo)
+error_directory /usr/share/squid/errors/Portuguese (Aqui são páginas de erros, que informaremos caso um acesso seja negado)
+cache_mem 1024 MB (Define o tamanho de memória do servidor)
+cache_dir ufs /var/spool/squid 10000 16 256 (diretório dos arquivos de cache)
+maximum_object_size_in_memory 64 KB (número máximo do tamanho de um arquivo na memória)
+maximum_object_size 512 MB (número máximo do tamanho de um arquivo)
+cache_swap_low 70 (indica em quantos porcentos do acesso a cache é ativada, porcentagem mínima)
+cache_swap_high 95 (indica em quantos porcentos do acesso a cache é ativada, porcentagem máxima)
+
+access_log daemon:/var/log/squid/access.log squid (log de acesso)
+cache_log /var/log/squid/cache.log (log de cache)
+
+acl localnet src 192.168.2.0/24 (adicionamos a rede local)
+
+Aqui são as regras da rede
+acl Safe_ports port 80 # http (liberamos a porta 80 para http)
+acl Safe_ports port 21 # ftp  (liberamos a porta 80 para ftp)
+acl Safe_ports port 443 # https (liberamos a porta 80 para https)
+
+acl CONNECT method CONNECT (criamos uma regra Connect no método de conexão)
+
+http_access deny !Safe_ports (ativamos as regras, negamos o acesso de todas as portas exceto as que já definimos anteriormente)
+
+acl sitesproibidos url_regex -i "/etc/squid/sitesproibidos" (aqui criamos uma regra de sitesproibidos, adicionaremos uma lista de conteúdos que não serão permitidos indicados no caminho do arquivo)
+
+http_access deny localnet sitesproibidos (negamos o acesso para tudo que foi encontrado em sitesproibidos)
+
+http_access allow localnet (liberamos tudo o que sobra da rede local)
+http_access allow all (liberemos tudo que saia das nossas regras de excessão)
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/54f12f52-913e-41e3-80ff-819e59db2396)
+
+Ficando dessa forma. 
+
+Agora vamos criar os arquivos indicados. 
+
+Precisamos verificar o diretório do cache ufs, verifique se existe o diretório 
+Comando: #cd /var/spool/squid
+
+Se retornar erro por diretório inexistente, você terá que criar
+Comando: #mkdir -p /var/spool/squid
+
+Vamos configurar as permissões
+Comando: #chown www-data:www-data /var/spool/squid
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/7505cbc2-d377-4fc1-960e-9ee1b1cab99b)
+Podemos ver que foi aplicado as permissões na pasta squid
+
+Agora vamos criar o arquivo de sites proibidos 
+Comando: #nano /etc/squid/sitesproibidos
+
+Vamos bloquear alguns conteúdos, por exemplo sites de dowload pirata, conteúdo adulto, redes sociais etc. 
+
+Colocamos as palavras: 
+torrent
+sex
+instagram 
+facebook
+tiktok   
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/1286a61e-7cde-41e2-b4b8-7b21aab96ccb)
+
+Podemos salvar e o arquivo será criado. 
+
+Vamos fazer a checagem agora 
+Comando: #squid -k check
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/b5608138-7059-4266-84d7-4ed913beea2d)
+Ele apresentou um erro de escrita (cahce_mem), devemos abrir o arquivo, corrigir e testar novamente
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/1565f758-baa8-4889-a8a6-ffd3cea310a6)
+Tudo ok. 
+
+Vamos agora redirecionar o acesso da porta da rede para a porta 3128 do squid
+
+Comando: #echo 1 > /proc/sys/net/ipv4/ip_forward 
+
+Isso vai nos permitir mudar as rotas 
+Agora:
+Comando: #iptables -t nat -A POSTROUTING -o enp0s3 -s 192.168.2.0/24 -j MASQUERADE
+Aqui recebemos o acesso 
+
+Comando: #iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 3128
+Aqui redirecionamos o acesso 
+
+Podemos testar vendo o netstat
+Comando: #netstat atunp | grep 3128
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/82b091e1-bf13-4254-8334-65831e64b467)
+Vemos que a porta está ok. 
+
+Vamos criar os diretórios de cache,
+
+Vamos começar liberando o acesso da pasta 
+Comando: #cd /var/spool
+Comando: #chmod 777 -R squid
+
+Agora tempos que fechar o squid
+Comando: #/etc/init.d/squid stop
+Espere um finalizar 
+
+Agora dê um shutdown
+Comando: #squid -k shutdown 
+
+Depois damos o comando de criação da cache 
+Comando: #squid -z
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/b26709be-669f-4743-bedf-1691f129d223)
+Ele criou os 16 diretórios 
+
+Agora vamos reiniciar o serviço 
+Comando: # /etc/init.d/squid restart 
+Comando: # /etc/init.d/squid status
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/ac4e3803-2e76-4235-9614-57444905a0ce)
+
+Finalizamos aqui o squid.
+
 
