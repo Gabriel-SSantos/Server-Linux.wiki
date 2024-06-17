@@ -649,7 +649,7 @@ O serviço já funciona.
 #### Instalação 
 comando: #sudo apt install squid 
 
-####Configurando 
+#### Configuração
 Buscar o arquivo squid.conf 
 
 O arquivo se localiza em /etc/squid/ mas antes de edita-lo vamos fazer uma cópia, 
