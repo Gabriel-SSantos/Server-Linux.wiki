@@ -1,4 +1,156 @@
-Welcome to the Server-Linux wiki!
+# Servidor Linux
+
+## Introdução 
+
+Este é um trabalho da disciplina de redes de computadores II, ministrada pelo professor [Paulo Henrique S. Barbosa](https://github.com/agenteph). O objetivo do trabalho em questão é o desenvolvimento de um servidor usando o ubunto server, oferecendo os seguintes serviços Apache, DNS, SAMBA, PROFTPD, DHCP, SQUID. 
+
+O servidor foi feito usando o ubunto server 24.04 via máquina virtual. 
+
+Aluno: Gabriel da Silva Santos
+Disciplina: Redes de Computadores
+Instituição: Instituto Federal de Educação, Ciência e Tecnologia do Maranhão 
+
+
+## Máquina virtual  
+Será usada a Virtual Box-7.0.16 
+
+### Criação da máquina virtual 
+Começamos nomeando e selecionando a ISO
+![Captura de tela de 2024-05-15 19-20-02](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/6605a2e0-e42c-43ba-a60f-7f1fdf2228a5)
+
+Configurando um usuário e senha 
+![Captura de tela de 2024-05-15 19-22-01](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/8c28fd03-72e6-4bd9-878b-8d10487f2ccb)
+
+Especificando a memória e os processadores (não que o servidor vá exigir tudo)
+![Captura de tela de 2024-05-15 19-22-19](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/e7614d55-b127-40ea-841f-0162bcfd93a1)
+
+Definir o espaço de armazenamento, os pacotes no linux serão pequenos, muito espaço não é necessário 
+![Captura de tela de 2024-05-15 19-22-40](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/3147deae-670f-473c-a3ae-39839c232dcf)
+
+Um resumo
+![Captura de tela de 2024-05-15 19-22-45](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/0442a0d0-c14c-4ca5-98a6-dfd527b539d4)
+
+Após isso ele vai iniciar, caso não, você poderá encontrar no virtual box, dê dois cliques que ele inicia 
+
+Nas telas de instalação
+
+Configuramos a linguagem
+![Captura de tela de 2024-05-15 19-23-35](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/a83ff6f7-930a-4c0a-bbb1-0b091cef9287)
+
+Linguagem português foi escolhida. 
+![Captura de tela de 2024-05-15 19-24-34](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/f44e181c-7877-466a-8301-44c1e2ab24b7)
+
+No tipo de instalação, marcaremos essa primeira opção 
+![Captura de tela de 2024-05-15 19-25-14](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/365fabf5-b439-416d-a958-b16b18cee80a)
+
+Damos ok na interface de rede, só há uma, nesse caso 
+![Captura de tela de 2024-05-15 19-26-03](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/e957f1b3-4caf-414b-893e-11b9056d219a)
+
+Ele irá baixar os pacotes do sistema
+![Captura de tela de 2024-05-15 19-26-27](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/9948d368-cb6d-43a8-b82e-8e8208b42a9d)
+
+Esperamos ele concluir e apertamos em continuar 
+
+Em armazenamento temos somente um espaço de disco, vamos só continuar
+![Captura de tela de 2024-05-15 19-27-10](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/ac416f6b-c09c-4691-8a0b-e910728e6811)
+
+Podemos só continuar 
+![Captura de tela de 2024-05-15 19-27-24](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/1d753f77-4fe1-4af4-bf5b-115fd901f633)
+
+Aqui ele avisa que vai formatar o disco escolhido, concordamos 
+![Captura de tela de 2024-05-15 19-27-38](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/4e166b09-ab50-4dff-acd8-6997b8a35233)
+
+Aqui vem as configurações do servidor
+![Captura de tela de 2024-05-15 19-27-48](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/80b65bf5-c0f0-482f-9fc4-3fe8c189c1bb)
+
+Preencha da forma que preferir, preencherei dessa forma 
+![Captura de tela de 2024-05-15 19-33-12](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/05769259-f6d9-4050-8cbe-ffdd480502d3)
+
+Vai pedir atualização 
+![Captura de tela de 2024-05-15 19-33-45](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/4734b51a-7489-47fe-9e65-74fb962de218)
+
+Configuração de chave SSH, vamos só continuar 
+![Captura de tela de 2024-05-15 19-33-53](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/2536951c-e97a-4966-aaf3-4e4bfb4c62b8)
+
+Aqui ficou dessa forma, continuar 
+![Uploading Captura de tela de 2024-05-15 19-34-00.png…]()
+
+Ele vai começar a instalar os pacotes de sistema 
+![Captura de tela de 2024-05-15 19-34-24](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/3abce3ca-b6f8-48f1-a98f-1ed1606c0cb2)
+
+Vai terminar dessa forma
+![Captura de tela de 2024-05-15 19-35-25](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/230a2c86-69c5-4a9d-bb9f-5a32980a1081)
+
+Damos um Reboot Now
+![Captura de tela de 2024-05-15 19-40-18](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/e407e4a3-66e1-4427-ad01-f2d55e8039ac)
+
+Agora ele já inicia pedindo o usuário e a senha, e com isso já podemos usar nosso servidor linux 
+
+![Captura de tela de 2024-05-15 19-41-17](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/722c78bf-95c4-4521-a6f5-18c25f8624f7)
+
+#### Preparação 
+É importante baixar alguma ferramentas, precisaremos monitorar a rede, verificar ip, acessar web, dentre outros. 
+Vamos baixar o links, net-tools, iptraf, iptraf-ng
+
+Comando: #sudo apt install net-tools links net-tools iptraf iptraf-ng
+![Captura de tela de 2024-05-15 19-49-14](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/7e8fdefb-33e5-4092-a15e-ad56a7572f83)
+
+Podemo testar o ifconfig
+Comando: #ifconfig
+
+![Captura de tela de 2024-05-15 19-48-56](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/48c416f4-43bf-4732-b605-103010be56f5)
+
+
+### Apache 
+#### Introdução 
+O servidor web é um programa responsável por disponibilizar páginas, fotos, ou qualquer outro tipo de objeto ao navegador do cliente. Ele também pode operar recebendo dados do cliente, processando e enviando o resultado para que o cliente possa tomar a ação desejada (como em aplicações, banco de dados web, preenchimento de formulários, etc). É um servidor Web extremamente configurável, robusto e de alta performance.  
+
+#### Instalação 
+vamos instalar os pacotes apache2, apache2-doc e o php
+
+Comando: #sudo apt install apache2 apache2-doc php
+
+Para iniciar devemos dar o comando
+Comando: #sudo /etc/init.d/apache2 start
+
+#### Configuração 
+Todos os pacotes baixados vão para a pasta etc, vamos dar uma olhada. 
+Comando: #cd /etc/
+Comando: #ls
+![Captura de tela de 2024-05-15 19-54-05](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/c1194d58-5d76-47dd-95d7-3625a08f2617)
+
+Podemos ver nosso pacote apache ali na 3º linha da 1º coluna
+
+Dentro de apache, estará nos arquivos de configuração
+![Captura de tela de 2024-05-15 19-54-58](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/b212e261-5226-44b8-924b-65037e1eec7c)
+
+Vamos configurar o arquivo apache.conf
+Comando: #sudo nano apache.conf
+
+Dentro do arquivo, vamos procurar por timeout e deixar em 30, é o tempo de resposta em segundo
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/e7f07aa2-22cc-4997-80dc-2955fe65a848)
+
+Verifique as outras configurações
+![Captura de tela de 2024-05-15 19-59-25](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/c2c386e6-7933-427d-9e5c-57215587c463)
+
+Observe o MaxKeepAliveRequest o KeepAliveTimeout que devem verificar os tempos de resposta ou espera. HostnameLookups deve estar ativo.
+![Captura de tela de 2024-05-15 20-01-07](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/afd5f24d-7697-4d8c-b35a-ba5b1aef6a8b)
+
+Observe as tags directory, que devem estar descomentadas, indicarão a localização das nossas páginas
+
+![Captura de tela de 2024-05-15 20-03-14](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/b6a60f03-5e2e-4c46-98a5-6f9a438f4dee)
+
+Até aqui vão nossas configurações, algumas já vem por padrão e não precisa mexer
+![Captura de tela de 2024-05-15 20-04-36](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/52ec5d4e-1e13-43e2-9b87-bffa5ffad4b7)
+
+Podemos fechar, e vamos dar um restart e ver o status
+Comando: #sudo /etc/init.d/apache2 restart 
+Comando: #sudo /etc/init.d/apache2 status
+
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/79d96b5c-d778-4619-b828-24f1c896b396)
+
+Termina aqui as configurações 
+
 ###  ProFTP 
 
 #### Introdução
