@@ -1,8 +1,10 @@
 Welcome to the Server-Linux wiki!
-### Servidor FTP 
+###  ProFTP 
 
-
+#### Introdução
 O FTP(File Transfer Protocol) é um servidor de compartilhamento de arquivos em formato web, permite acesso remoto 
+
+#### Instalação
 
 No linux usaremos o ProFTPd, é bastante popular e de fácil instalação e configuração, compatíveis com muitos sistemas operacionais. 
 
@@ -12,7 +14,9 @@ terminal: # apt install proftpd
 No fim, a instalação termina dessa forma 
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/bb63a9fa-fe18-42bc-b3f0-db40d0407805)
 
-O FTP utiliza o sistema cliente e servidor, baseado no acesso de usuário, por conta disse ele configura grupos de acesso, isso que é mostrado no final da instalação.
+O FTP utiliza o sistema cliente e servidor, baseado no acesso de usuário, por conta disso ele configura grupos de acesso, isso que é mostrado no final da instalação.
+
+#### Configuração
 
 Devemos fazer configurações para a segurança do servidor, configurando o acesso dos usuários, para isso devemos abrir o arquivo de configuração e fazer algumas edições 
 
@@ -91,14 +95,16 @@ Dessa forma
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/c40319dd-ee1a-4cae-bf01-fb6e355f6b0c)
 
 Após criado, precisamos adiciona-lo no grupo que usa o FTP. 
+
 Começaremos primeiro criando uma pasta separada para o usuário, digitamos o comando (como root): #cd /home/"nome do usuário"/
 criaremos um diretório e terá o nome ftp: #mkdir ftp 
+
 Desta forma 
 
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/5f617792-b75e-4c0e-a4b3-7be529f3152f)
 
 Agora precisaremos editar o arquivo passwd (Arquivo importante para o SO, cuidado ao mexer)
-#nano /etc/passwd
+Comando: #nano /etc/passwd
 
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/644e5b9a-3aec-4ac6-bfa7-a8bbfd84e2b7)
 Aqui temos todos os usuários do sistema, nosso usuário está na última linha, com a terminação bash permite que ele faça login no sistema, nos iremos alterar para ele usar o serviço e entrar numa pasta específica, restringindo o acesso a todo o sistema.
@@ -130,7 +136,7 @@ Está pronto o FTP
 #### Introdução
 O servidor DNS é um servidor de nomes, ele traduz endereços ip em nomes, permitindo a localização dos hosts em um determinado domínio.
 
-#### Servidor Bind9 
+##### Servidor Bind9 
 BIND (Berkeley Internet Name Domain) é uma implementação dos protocolos DNS que fornece abertamente componentes do Domain Name System. 
 
 #### Instalação 
@@ -141,6 +147,8 @@ BIND (Berkeley Internet Name Domain) é uma implementação dos protocolos DNS q
 terminando dessa forma 
 
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/6ff71977-aef7-420e-9085-de07aa5e7f7d)
+
+#### Configuração
 
 Deveremos configurar alguns arquivos
 
@@ -231,7 +239,8 @@ Dexamos dessa forma
 Semelhante ao arquivo anterior. 
 
 Um detalhe 
-![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/8db9e52a-1f22-4f3a-9326-0d8513005411) aqui colocamos o último octeto do endereço ip da máquina, que no meu caso é 161
+![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/8db9e52a-1f22-4f3a-9326-0d8513005411) 
+aqui colocamos o último octeto do endereço ip da máquina, que no meu caso é 161
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/1b63a873-239b-4644-b17c-c8cb116be465)
 
 Salvamos e fechamos 
@@ -246,8 +255,9 @@ Deve aparecer dessa forma, não apresenta nenhuma mensagem de erro.
 Se tudo estiver ok, prossiga, caso contrário, verifique os arquivo e refaça. 
 
 Deveremos agora configurar os arquivos resolv.conf e hosts, vamos dar voltar para a pasta etc
-#cd..
-#sudo nano resolv.conf
+
+Comando: #cd..
+Comando: #sudo nano resolv.conf
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/1be72637-15f5-4525-82c0-2f6d9d46c796)
 
 Vamos indicar nossa máquina como o endereço de DNS
@@ -255,7 +265,8 @@ Vamos indicar nossa máquina como o endereço de DNS
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/8589f070-5d01-4b10-8e4b-4425182e5c4e)
 
 Salvamos e fechamos, próximo 
-#sudo nano hosts
+
+Comando: #sudo nano hosts
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/0650177b-a5a6-4b28-b54a-4f211990a308)
 
 Adicionaremos mais uma linha, observe a terceira linha 
@@ -277,7 +288,8 @@ Tudo funciona corretamente.
 O DHCP trabalha distribuindo ip's para os dispositivos conectados na rede.  
 Usaremos o serviço dhcpd-server (dynamic host control protocol daemon)
 
-#### Preparação
+#### Instalação
+##### Preparação
 
 Começamos configurando um IP fixo na máquina do servidor
  
@@ -343,7 +355,8 @@ Deveremos descomentar a linha DHCPD_CONF=/etc/dhcp/dhcpd.conf, e indicar qual a 
 Dessa forma 
 ![image](https://github.com/Gabriel-SSantos/Server-Linux/assets/97918580/0855fa1f-3e4c-4e68-bcaa-a801a009a50c)
 
-Depois editaremos o arquivo dhcpd.conf 
+#### Configuração
+Vamos editar o arquivo dhcpd.conf 
 comando: #sudo nano /etc/dhcp/dhcp.conf 
 
 Devemos editar a linha option domain-name, colocamos nosso nome, em option domain-name-servers colocamos o dns server, default-lease-time e max-lease-time marcam o tempo que leva até trocar os ip's da rede, devemos deixar a linha ddns-update-style none e descomentar a authoritative, ficando dessa forma
@@ -630,4 +643,8 @@ Comando: # /etc/init.d/squid status
 
 Finalizamos aqui o squid.
 
+### Conclusão 
+
+Finalizado o servidor ubunto, foi instalado o apache, configurado os serviços para servidor FTP com o ProFTP,  serviço de compartilhamento de arquivo SAMBA, serviço de distribuição de ip, DHCP, resolvedor de nomes DNS com o Bind9, e proxy Squid. Foram construídos os serviços necessários para um servidor funcional, com regras de acesso e restrições. 
+O servidor aqui construído é apenas um modelo, cada servidor feito deve ser configurado de acordo com as necessidades, isso inclui o acesso e as restrições, elementos que podem ser aprofundados em servidores com objetivos mais específicos. 
 
